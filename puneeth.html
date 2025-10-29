@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punith V - Portfolio</title>
+  <style>
+    /* CSS Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #fff;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.2em;
+      font-weight: 300;
+    }
+
+    /* Photo Section */
+    .photo {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #f8f9fa;
+    }
+
+    .photo img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 5px solid #667eea;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Section Styles */
+    .about, .skills, .projects, .contact {
+      padding: 50px 40px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .about {
+      background-color: #fff;
+    }
+
+    .skills {
+      background-color: #f8f9fa;
+    }
+
+    .projects {
+      background-color: #fff;
+    }
+
+    .contact {
+      background-color: #f8f9fa;
+    }
+
+    h2 {
+      color: #667eea;
+      font-size: 2em;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      color: #764ba2;
+      font-size: 1.5em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    h4 {
+      color: #555;
+      font-size: 1.2em;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 1.1em;
+      line-height: 1.8;
+    }
+
+    strong {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    /* List Styles */
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 10px 0;
+      padding-left: 30px;
+      position: relative;
+      font-size: 1.05em;
+    }
+
+    ul li::before {
+      content: "▸";
+      color: #667eea;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+      font-size: 1.2em;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    table th {
+      background-color: #667eea;
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table td {
+      padding: 15px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    table tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Project Cards */
+    .project-card {
+      background-color: #fff;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .project-card h4 {
+      color: #667eea;
+    }
+
+    /* Link Styles */
+    a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    /* Contact Links */
+    .contact ul li {
+      display: inline-block;
+      margin-right: 30px;
+      padding-left: 0;
+    }
+
+    .contact ul li::before {
+      content: "";
+    }
+
+    .contact ul li a {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #667eea;
+      color: white;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact ul li a:hover {
+      background-color: #764ba2;
+      transform: scale(1.05);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+
+      .about, .skills, .projects, .contact {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.6em;
+      }
+
+      .contact ul li {
+        display: block;
+        margin-bottom: 15px;
+      }
+
+      table {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Punith V</h1>
+      <p>Information Science Engineering Student | Aspiring Software Developer</p>
+    </header>
+
+    <div class="photo">
+      <img src="./puni.jpg" alt="Puneeth V Photo" />
+    </div>
+
+    <div class="about">
+      <h2>About Me</h2>
+      <p>
+        Hello! I'm <strong>Punith V</strong>, a 3rd-year Information Science Engineering student.  
+        I'm passionate about <strong>programming, web development, AI, and cybersecurity</strong>.  
+        I love learning new technologies like <strong>Python, HTML, CSS, and Java</strong> to improve my coding and problem-solving skills.
+      </p>
+
+      <h3>Education</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Degree</th>
+            <th>Field of Study</th>
+            <th>Year</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bachelor of Engineering</td>
+            <td>Information Science</td>
+            <td>2025 Batch</td>
+            <td>3rd Year (In Progress)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Goal</h3>
+      <p>
+        My goal is to become a skilled <strong>software developer</strong> and work on innovative projects involving  
+        <strong>AI, Data Analytics, and Cybersecurity</strong>.
+      </p>
+    </div>
+
+    <div class="skills">
+      <h2>Technical Skills</h2>
+      <ul>
+        <li>Python Full Stack Development (Frontend & Backend)</li>
+        <li>HTML, CSS, and JavaScript</li>
+        <li>Object-Oriented Programming (OOPs)</li>
+        <li>Git and GitHub Version Control</li>
+        <li>Problem Solving and Debugging</li>
+        <li>Cybersecurity Basics</li>
+      </ul>
+
+      <h3>Soft Skills</h3>
+      <ul>
+        <li>Problem Solving</li>
+        <li>Communication and Teamwork</li>
+        <li>Time Management</li>
+        <li>Leadership</li>
+      </ul>
+
+      <h3>Interests</h3>
+      <p>
+        I enjoy exploring coding concepts, creating projects, and continuously improving my technical and personal skills.
+      </p>
+    </div>
+
+    <div class="projects">
+      <h2>Projects</h2>
+      
+      <div class="project-card">
+        <h4>Portfolio Website</h4>
+        <p>
+          A responsive personal portfolio website built using <span style="color: #667eea;">HTML and CSS</span>. 
+          Features include sections for about me, skills, projects, and contact information with modern design elements.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h4>Python Web Application</h4>
+        <p>
+          Developed a full-stack web application using <span style="color: #667eea;">Python</span> for backend operations. 
+          Implemented features for user authentication, data management, and responsive frontend design.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h4>Cybersecurity Tools</h4>
+        <p>
+          Created basic cybersecurity tools to understand network security, encryption, and vulnerability assessment. 
+          Explored concepts of <span style="color: #667eea;">ethical hacking</span> and secure coding practices.
+        </p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2>Contact Me</h2>
+      <p>You can reach me or check out my profiles below:</p>
+      <ul>
+        <li><a href="https://linkedin.com/in/puneethv78" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Puneeth78" target="_blank">GitHub</a></li>
+        <li><a href="mailto:punithv@example.com">Email</a></li>
+      </ul>
+    </div>
+
+    <footer>
+      © 2025 Punith V | Designed with ❤️ using HTML & CSS
+    </footer>
+  </div>
+</body>
+</html>
